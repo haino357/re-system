@@ -1,5 +1,6 @@
 import styles from './Links.module.css';
 import blogIcon from '../../assets/icons/blog.svg';
+import coffeeIcon from '../../assets/icons/coffee.svg';
 import githubIcon from '../../assets/icons/github.svg';
 import noteIcon from '../../assets/icons/note.svg';
 import qiitaIcon from '../../assets/icons/qiita.svg';
@@ -14,6 +15,7 @@ const icons = {
   zenn: zennIcon,
   qiita: qiitaIcon,
   note: noteIcon,
+  coffee: coffeeIcon,
 };
 
 export const Links: FC = () => (

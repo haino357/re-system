@@ -1,5 +1,5 @@
 export interface ActivityLink {
-  readonly id: 'github' | 'blog' | 'zenn' | 'qiita' | 'note';
+  readonly id: 'github' | 'blog' | 'zenn' | 'qiita' | 'note' | 'coffee';
   readonly name: string;
   readonly description: string;
   readonly url: string;
@@ -54,5 +54,11 @@ export const profile = {
     { id: 'zenn', name: 'Zenn', description: '技術記事', url: 'https://zenn.dev/haitak' },
     { id: 'qiita', name: 'Qiita', description: '技術記事', url: 'https://qiita.com/hai_haino' },
     { id: 'note', name: 'note', description: '思考・学びの記録', url: 'https://note.com/hainote' },
+    {
+      id: 'coffee',
+      name: 'Buy Me a Coffee',
+      description: '活動の応援',
+      url: 'https://www.buymeacoffee.com/sholvgm88',
+    },
   ] satisfies readonly ActivityLink[],
 } as const;

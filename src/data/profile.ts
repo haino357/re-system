@@ -12,6 +12,23 @@ export interface SocialProfile {
   readonly url: string;
 }
 
+export type AppPlatform = 'macos' | 'ios' | 'android' | 'web';
+
+export interface AppLink {
+  readonly type: 'website' | 'download' | 'appStore' | 'googlePlay' | 'github';
+  readonly url: string;
+}
+
+export interface AppWork {
+  readonly id: 'tally-timer';
+  readonly name: string;
+  readonly description: string;
+  readonly platforms: readonly AppPlatform[];
+  readonly links: readonly AppLink[];
+  readonly tech?: readonly string[];
+  readonly status?: 'released' | 'developing';
+}
+
 // ページに表示する文言とリンク。表示順は配列順。URLのない項目は配列に含めない。
 export const profile = {
   brand: 'Re:system',
@@ -37,6 +54,23 @@ export const profile = {
       url: 'https://www.instagram.com/hai_haino278',
     },
   ] satisfies readonly SocialProfile[],
+  appsHeading: '制作アプリ',
+  apps: [
+    {
+      id: 'tally-timer',
+      name: 'Tally Timer',
+      description:
+        'メニューバーに常駐するタイマー。完了するたびに回数を数えるので、ポモドーロのセット数管理に使えます。',
+      platforms: ['macos'],
+      tech: ['Swift', 'SwiftUI'],
+      status: 'released',
+      links: [
+        { type: 'website', url: 'https://haino357.github.io/TimerCounter/app/' },
+        { type: 'download', url: 'https://github.com/haino357/TimerCounter/releases' },
+        { type: 'github', url: 'https://github.com/haino357/TimerCounter' },
+      ],
+    },
+  ] satisfies readonly AppWork[],
   linksHeading: '活動・発信',
   links: [
     {

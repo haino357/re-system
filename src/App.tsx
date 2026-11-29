@@ -1,5 +1,6 @@
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
+import { Apps } from './components/sections/Apps';
 import { Contact } from './components/sections/Contact';
 import { Hero } from './components/sections/Hero';
 import { Links } from './components/sections/Links';
@@ -17,6 +18,7 @@ export const App: FC = () => (
       <Contact />
       <Socials />
       <Links />
+      <Apps />
     </main>
     <Footer />
   </>

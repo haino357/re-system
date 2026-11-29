@@ -12,7 +12,7 @@ export interface SocialProfile {
   readonly url: string;
 }
 
-// 設計書第5節の掲載候補。公開前に文案・メール・リンク先を最終確認する。
+// ページに表示する文言とリンク。表示順は配列順。URLのない項目は配列に含めない。
 export const profile = {
   brand: 'Re:system',
   role: 'モバイル・フロントエンドエンジニア',

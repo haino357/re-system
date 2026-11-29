@@ -17,7 +17,11 @@ export const Socials: FC = () => (
     <h2 id="socials-title" className={styles.heading}>
       SNS
     </h2>
-    <p className={styles.introduction}>リンクを開くか、QRコードを読み取ってご覧ください。</p>
+    <p className={styles.introduction}>
+      SNSでのお問い合わせは下記リンクからお願いします。
+      <br />
+      リンクを開くか、QRコードを読み取ってご覧ください。
+    </p>
     <ul className={styles.list}>
       {profile.socials.map((social) => (
         <li key={social.id}>

@@ -1,6 +1,6 @@
 # Re:system
 
-自己紹介とお問い合わせ先、活動・発信先をまとめた日本語の1ページLPです。
+自己紹介とお問い合わせ先、活動・発信先、制作アプリをまとめた日本語の1ページLPです。
 Obsidianの `self-introduction-lp-design`（2026-10-24）を基に、既存のReact・TypeScript・Viteプロジェクトを改修しています。
 
 公開URL: [https://haino357.github.io/re-system/](https://haino357.github.io/re-system/)
@@ -31,18 +31,37 @@ npm run preview
 リンク一覧の順序は配列順です。URLのない項目は配列に含めないでください。
 SNSは `socials` にまとめています。リンクとQRコードは同じ `url` を使うため、URLの変更時にQR画像を作り直す必要はありません。
 
+### 制作アプリを追加する
+
+制作アプリは `apps` にまとめています。表示順は配列順です。
+
+1. アプリアイコン（128px程度のPNG）を `src/assets/apps/` に置く
+2. `src/data/profile.ts` の `AppWork['id']` に新しいIDを追加し、`apps` に項目を追加する
+3. [`src/components/sections/Apps.tsx`](src/components/sections/Apps.tsx) の `icons` にIDとアイコンを登録する
+
+各項目の内容は次のとおりです。
+
+| 項目 | 必須 | 内容 |
+| --- | --- | --- |
+| `name` | ○ | アプリ名 |
+| `description` | ○ | 一言説明（40〜50字程度） |
+| `platforms` | ○ | `macos` / `ios` / `android` / `web` |
+| `links` | ○ | `website`（公式サイト）/ `download` / `appStore` / `googlePlay` / `github`。`website` は強調ボタンで表示 |
+| `tech` | 任意 | 使用技術のタグ |
+| `status` | 任意 | `released`（公開中）/ `developing`（開発中） |
+
 ページ名と紹介文を変えた場合は、`index.html` のtitle・description・author・OGPも合わせて更新してください。
 色と標準フォントは `src/styles/variables.css`、各部分のレイアウトは対応するCSS Modulesで調整できます。
 
 ## 構成と操作
 
-- 小さな屋号 → プロフィール → メール → SNS → 活動・発信 → フッターの1カラム。
+- 小さな屋号 → プロフィール → メール → SNS → 活動・発信 → 制作アプリ → フッターの1カラム。
 - メールボタンは `mailto:`。アドレスは選択・コピーできる通常のテキストです。
 - SNSはX、Instagramの順で、プロフィールへのリンクとQRコードを表示します。幅480px以上は2列、狭い画面は1列です。
 - QRコードは `qrcode.react` でページ内にSVGとして生成します。外部のQR生成サービスへの通信はありません。
-- 活動先はGitHub、はてなブログ、Zenn、Qiita、noteの順で、SNSも含めて同じタブで開きます。
-- 写真、フォーム、スキル・実績一覧、外部フォント・アイコンCDNは使用しません。
-- 従来の未使用コンポーネント・画像は保持しています。LPの表示には組み込んでいません。
+- 活動先はGitHub、はてなブログ、Zenn、Qiita、note、Buy Me a Coffeeの順で、SNSも含めて同じタブで開きます。
+- 制作アプリはアイコン・名前・対応環境・説明・使用技術・リンクボタンをカードで表示します。カードは幅300px以上を確保して並び、1件のときは横幅いっぱいになります。
+- 写真、フォーム、スキル一覧、外部フォント・アイコンCDNは使用しません。
 
 [実装用の設計メモと参照画像](docs/design.md) ／ [確認結果](docs/verification.md)
 
@@ -60,3 +79,6 @@ GitHub Pagesで公開し、`main` へのpushで既存のworkflowがビルド・�
 GitHub・X・Zenn・Qiita・noteは [Simple Icons](https://github.com/simple-icons/simple-icons) のSVGをローカルに保持しています（CC0、各商標は権利者に帰属）。
 はてなブログの行は、このLP用の汎用ペンアイコンです。設計モックの画像を切り抜いたものではありません。
 Instagramの行は、このLP用のカメラアイコンです。
+Buy Me a Coffeeの行は、このLP用のカップアイコンです。
+制作アプリのアイコンは各アプリのリポジトリから取得したアプリアイコンです。
+ファビコンは `public/favicon.png`（128×128）で、`index.html` からファビコンとApple Touch Iconとして参照しています。
